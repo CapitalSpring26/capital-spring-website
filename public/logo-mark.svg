@@ -1,0 +1,12 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <!-- C shape outer/inner arc forming the letter -->
+  <path d="M 79 21 A 40 40 0 1 0 79 73 L 69 64 A 27 27 0 1 1 69 30 Z" fill="#0F1E38"/>
+  <!-- Swoosh ribbon at base of bars -->
+  <path d="M 27 75 C 43 69 63 66 76 68 L 76 72 C 63 70 43 73 27 79 Z" fill="#0F1E38"/>
+  <!-- Bar 1 — first/shortest, changed to white -->
+  <rect x="38" y="57" width="8" height="15" rx="1" fill="white"/>
+  <!-- Bar 2 — medium, steel blue -->
+  <rect x="48" y="49" width="8" height="23" rx="1" fill="#4A7EB5"/>
+  <!-- Bar 3 — tallest, brand teal/green -->
+  <rect x="58" y="38" width="9" height="34" rx="1" fill="#4EAF92"/>
+</svg>
