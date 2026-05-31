@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone, Mail } from "lucide-react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -35,10 +35,10 @@ export default function Navigation() {
         scrolled ? "shadow-[0_2px_20px_rgba(0,0,0,0.1)]" : "shadow-[0_1px_4px_rgba(0,0,0,0.06)]"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 shrink-0">
-          <div className="relative w-12 h-12">
+      <nav className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 flex items-center justify-between h-[68px]">
+        {/* Logo + wordmark */}
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="relative w-10 h-10 sm:w-12 sm:h-12 shrink-0">
             <Image
               src="/logo-mark.png"
               alt="Capital Spring"
@@ -48,10 +48,7 @@ export default function Navigation() {
               priority
             />
           </div>
-          <span
-            className="font-dm text-[15px] font-bold tracking-[0.08em] text-cs-navy uppercase hidden sm:block"
-            style={{ letterSpacing: "0.06em" }}
-          >
+          <span className="font-dm text-[13px] sm:text-[15px] font-bold text-cs-navy uppercase tracking-[0.06em]">
             Capital Spring
           </span>
         </Link>
@@ -81,7 +78,7 @@ export default function Navigation() {
           })}
         </ul>
 
-        {/* CTA */}
+        {/* Right side */}
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
@@ -90,7 +87,6 @@ export default function Navigation() {
             Contact Us
           </Link>
 
-          {/* Mobile Toggle */}
           <button
             className="md:hidden text-cs-gray-600 p-1"
             onClick={() => setMobileOpen((v) => !v)}
@@ -103,28 +99,52 @@ export default function Navigation() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-cs-gray-100 px-6 py-4 space-y-3">
-          {NAV_LINKS.map(({ href, label }) => {
-            const isActive =
-              href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                className={`block font-dm text-sm font-medium py-2 border-b border-cs-gray-100 ${
-                  isActive ? "text-cs-green" : "text-cs-gray-700"
-                }`}
+        <div className="md:hidden bg-white border-t border-cs-gray-100">
+          <div className="px-5 py-2">
+            {NAV_LINKS.map(({ href, label }) => {
+              const isActive =
+                href === "/" ? pathname === "/" : pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  className={`flex items-center justify-between font-dm text-sm font-medium py-3.5 border-b border-cs-gray-100 last:border-0 ${
+                    isActive ? "text-cs-green" : "text-cs-gray-700"
+                  }`}
+                >
+                  {label}
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-cs-green" />
+                  )}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="px-5 py-4 bg-cs-gray-50 border-t border-cs-gray-100 space-y-3">
+            <Link
+              href="/contact"
+              className="flex items-center justify-center py-3 bg-cs-forest text-white font-dm text-sm font-semibold rounded"
+            >
+              Contact Us
+            </Link>
+            <div className="flex items-center justify-center gap-6">
+              <a
+                href="tel:02036270430"
+                className="flex items-center gap-1.5 font-dm text-xs text-cs-gray-500"
               >
-                {label}
-              </Link>
-            );
-          })}
-          <Link
-            href="/contact"
-            className="block mt-3 text-center py-3 bg-cs-forest text-white font-dm text-sm font-medium rounded"
-          >
-            Contact Us
-          </Link>
+                <Phone size={13} className="text-cs-green" />
+                0203 627 0430
+              </a>
+              <a
+                href="mailto:hello@capitalspring.co.uk"
+                className="flex items-center gap-1.5 font-dm text-xs text-cs-gray-500"
+              >
+                <Mail size={13} className="text-cs-green" />
+                Email us
+              </a>
+            </div>
+          </div>
         </div>
       )}
     </header>

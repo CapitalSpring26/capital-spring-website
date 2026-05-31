@@ -252,7 +252,7 @@ export default function HomePage() {
         {/* Feature Strip */}
         <div className="border-t border-white/10 bg-white/5 backdrop-blur-sm">
           <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4">
-            <div className="flex items-center justify-evenly flex-wrap gap-x-4 gap-y-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:justify-evenly gap-x-4 gap-y-3">
               <FeatureItem icon={<MapPin size={15} />} text="UK-Focused Funding Specialists" />
               <FeatureItem icon={<Zap size={15} />} text="AI-Assisted Opportunity Matching" />
               <FeatureItem icon={<FileText size={15} />} text="End-to-End Application Support" />
@@ -329,7 +329,32 @@ export default function HomePage() {
             </h2>
           </motion.div>
 
-          <div className="flex items-start justify-center flex-wrap gap-y-8">
+          {/* Mobile: vertical step list */}
+          <div className="md:hidden max-w-sm mx-auto space-y-0">
+            {[
+              { n: 1, icon: <User size={18} />, title: "Refer Your Client", desc: "Submit a simple referral through our secure partner portal." },
+              { n: 2, icon: <Search size={18} />, title: "Funding Assessment", desc: "We identify suitable funding opportunities and assess eligibility." },
+              { n: 3, icon: <FileText size={18} />, title: "Application Support", desc: "We manage the entire application process and handle all documentation." },
+              { n: 4, icon: <CheckCircle size={18} />, title: "Outcome & Support", desc: "Funding secured, and ongoing support provided every step of the way." },
+            ].map(({ n, icon, title, desc }, idx, arr) => (
+              <div key={n} className="relative flex items-start gap-4 pb-7">
+                {idx < arr.length - 1 && (
+                  <div className="absolute left-[19px] top-10 bottom-0 w-px border-l-2 border-dashed border-cs-gray-200" />
+                )}
+                <div className="w-10 h-10 rounded-full border-2 border-cs-gray-200 flex items-center justify-center text-cs-teal bg-white shadow-sm shrink-0 z-10">
+                  {icon}
+                </div>
+                <div className="pt-0.5 flex-1">
+                  <span className="font-dm text-[11px] font-semibold text-cs-gray-400 uppercase tracking-wide">{n}. Step</span>
+                  <h4 className="font-playfair text-[15px] font-semibold text-cs-gray-900 leading-snug mb-1">{title}</h4>
+                  <p className="font-dm text-sm text-cs-gray-500 leading-relaxed">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: horizontal step flow */}
+          <div className="hidden md:flex items-start justify-center flex-wrap gap-y-8">
             {[
               { n: 1, icon: <User size={20} />, title: "Refer Your Client", desc: "Submit a simple referral through our secure partner portal.", last: false },
               { n: 2, icon: <Search size={20} />, title: "Funding Assessment", desc: "We identify suitable funding opportunities and assess eligibility.", last: false },
@@ -410,7 +435,7 @@ export default function HomePage() {
 
       {/* ══ BUILT FOR ACCOUNTANTS (SPLIT) ════════════════ */}
       <section className="bg-white py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[480px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[480px]">
             {/* Left – Image + text */}
             <div className="lg:col-span-7 relative">
               {/* Background building image — full bleed to left edge */}
@@ -420,7 +445,8 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-white/80 via-white/60 to-white/20" />
+              {/* Mobile: top-to-bottom gradient so image shows through at bottom; Desktop: left-to-right */}
+              <div className="absolute inset-0 bg-gradient-to-b from-white/92 via-white/75 to-white/40 lg:bg-gradient-to-r lg:from-white/80 lg:via-white/60 lg:to-white/20" />
 
               {/* Content overlay */}
               <div className="relative z-10 p-10 lg:p-16 flex flex-col justify-center h-full">

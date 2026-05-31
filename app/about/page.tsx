@@ -29,14 +29,14 @@ export default function AboutPage() {
       {/* ══ HERO ══════════════════════════════════════════ */}
       <section className="bg-cs-navy pt-[68px] overflow-hidden">
         {/* Full-width grid so image reaches right viewport edge */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[520px]">
           {/* Left — mirror max-w-7xl centering on left half */}
           <div className="lg:flex lg:justify-end">
             <motion.div
               initial="hidden"
               animate="show"
               variants={stagger}
-              className="py-14 lg:py-20 px-6 lg:px-10 space-y-5 flex flex-col justify-center w-full lg:max-w-[640px]"
+              className="py-12 lg:py-20 px-6 lg:px-10 space-y-5 flex flex-col justify-center w-full lg:max-w-[640px]"
             >
               <motion.span
                 variants={fadeUp}
@@ -85,6 +85,17 @@ export default function AboutPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-cs-navy/20 to-transparent" />
             </div>
           </motion.div>
+        </div>
+
+        {/* Mobile-only hero image */}
+        <div className="lg:hidden relative overflow-hidden h-56">
+          <img
+            src="/about-hero.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-cs-navy/70 via-cs-navy/20 to-transparent" />
         </div>
       </section>
 
@@ -169,7 +180,7 @@ export default function AboutPage() {
       {/* ══ WHY WE EXIST ═════════════════════════════════ */}
       <section className="bg-cs-navy overflow-hidden">
         {/* Full-width grid so image fills to viewport edge */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[380px]">
           {/* Left text — mirror max-w-7xl centering on left half */}
           <div className="lg:flex lg:justify-end">
             <motion.div
@@ -177,7 +188,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="py-16 lg:py-20 px-6 lg:px-10 xl:px-16 flex flex-col justify-center w-full lg:max-w-[640px]"
+              className="py-12 lg:py-20 px-6 lg:px-10 xl:px-16 flex flex-col justify-center w-full lg:max-w-[640px]"
             >
               <h2 className="font-playfair text-3xl lg:text-[2.2rem] font-bold text-white mb-4 leading-tight">
                 Why Capital Spring Exists
@@ -215,6 +226,17 @@ export default function AboutPage() {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-cs-navy/40 to-transparent" />
           </div>
+        </div>
+
+        {/* Mobile-only image */}
+        <div className="lg:hidden relative overflow-hidden h-52">
+          <img
+            src="/about-sector.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-cs-navy/60 via-cs-navy/20 to-transparent" />
         </div>
       </section>
 

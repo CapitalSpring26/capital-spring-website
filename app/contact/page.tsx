@@ -73,8 +73,19 @@ export default function ContactPage() {
   return (
     <>
       {/* ══ HERO / FORM ══════════════════════════════════ */}
-      <section className="bg-cs-navy pt-[68px] overflow-hidden min-h-[620px] relative">
-        {/* City photo — right side */}
+      <section className="bg-cs-navy pt-[68px] overflow-hidden lg:min-h-[620px] relative">
+        {/* Mobile city image banner — shown below nav, fades into navy */}
+        <div className="lg:hidden relative overflow-hidden h-44">
+          <img
+            src="/contact-bg.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-[center_20%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-cs-navy/20 via-cs-navy/40 to-cs-navy" />
+        </div>
+
+        {/* City photo — right side desktop */}
         <div className="absolute right-0 top-0 bottom-0 w-[42%] hidden lg:block">
           <img
             src="/contact-bg.jpeg"

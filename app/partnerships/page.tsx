@@ -97,7 +97,7 @@ export default function PartnershipsPage() {
       {/* ══ HERO ══════════════════════════════════════════ */}
       <section className="bg-cs-navy pt-[68px] overflow-hidden">
         {/* Full-width grid — image starts flush at section top */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[520px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[520px]">
           {/* Left — breadcrumb + text, mirroring max-w-7xl centering */}
           <div className="lg:flex lg:justify-end">
             <div className="py-10 lg:py-16 px-6 lg:px-10 flex flex-col justify-center w-full lg:max-w-[640px]">
@@ -160,6 +160,17 @@ export default function PartnershipsPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-cs-navy/10 to-transparent" />
             </div>
           </motion.div>
+        </div>
+
+        {/* Mobile-only hero image */}
+        <div className="lg:hidden relative overflow-hidden h-56">
+          <img
+            src="/partnerships-hero.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-cs-navy/60 via-cs-navy/20 to-transparent" />
         </div>
       </section>
 
@@ -250,39 +261,44 @@ export default function PartnershipsPage() {
             </h2>
           </motion.div>
 
+          {/* Mobile: vertical steps */}
+          <div className="sm:hidden max-w-sm mx-auto space-y-0">
+            {[
+              { n: 1, title: "Introduction", desc: "You introduce your client to us via our secure partner portal." },
+              { n: 2, title: "Discovery & Assessment", desc: "We assess the client's needs and identify suitable funding opportunities." },
+              { n: 3, title: "Application Management", desc: "We manage the full application process, documentation and communications." },
+              { n: 4, title: "Funding Outcome", desc: "We secure funding and keep you informed every step of the way." },
+              { n: 5, title: "Ongoing Support", desc: "We provide ongoing support for future opportunities and compliance." },
+            ].map(({ n, title, desc }, idx, arr) => (
+              <div key={n} className="relative flex items-start gap-4 pb-7">
+                {idx < arr.length - 1 && (
+                  <div className="absolute left-[21px] top-11 bottom-0 w-px border-l-2 border-dashed border-cs-gray-200" />
+                )}
+                <div className="w-11 h-11 rounded-full bg-cs-navy text-white flex items-center justify-center font-dm text-base font-bold shadow-md shrink-0 z-10">
+                  {n}
+                </div>
+                <div className="pt-1 flex-1">
+                  <h4 className="font-playfair text-[15px] font-semibold text-cs-gray-900 leading-snug mb-1">{title}</h4>
+                  <p className="font-dm text-sm text-cs-gray-500 leading-relaxed">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: horizontal flow */}
           <motion.div
             variants={stagger}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="flex flex-col sm:flex-row items-start justify-center gap-0 overflow-x-auto pb-4"
+            className="hidden sm:flex items-start justify-center gap-0 overflow-x-auto pb-4"
           >
             {[
-              {
-                n: 1,
-                title: "Introduction",
-                desc: "You introduce your client to us via our secure partner portal.",
-              },
-              {
-                n: 2,
-                title: "Discovery & Assessment",
-                desc: "We assess the client's needs and identify suitable funding opportunities.",
-              },
-              {
-                n: 3,
-                title: "Application Management",
-                desc: "We manage the full application process, documentation and communications.",
-              },
-              {
-                n: 4,
-                title: "Funding Outcome",
-                desc: "We secure funding and keep you informed every step of the way.",
-              },
-              {
-                n: 5,
-                title: "Ongoing Support",
-                desc: "We provide ongoing support for future opportunities and compliance.",
-              },
+              { n: 1, title: "Introduction", desc: "You introduce your client to us via our secure partner portal." },
+              { n: 2, title: "Discovery & Assessment", desc: "We assess the client's needs and identify suitable funding opportunities." },
+              { n: 3, title: "Application Management", desc: "We manage the full application process, documentation and communications." },
+              { n: 4, title: "Funding Outcome", desc: "We secure funding and keep you informed every step of the way." },
+              { n: 5, title: "Ongoing Support", desc: "We provide ongoing support for future opportunities and compliance." },
             ].map(({ n, title, desc }, idx) => (
               <div key={n} className="flex items-start gap-0">
                 <motion.div
@@ -418,10 +434,10 @@ export default function PartnershipsPage() {
 
       {/* ══ BUILT FOR ACCOUNTANTS (SPLIT) ════════════════ */}
       <section className="bg-white py-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[420px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 lg:min-h-[420px]">
           {/* Left text — mirror max-w-7xl centering on the left half */}
           <div className="lg:flex lg:justify-end">
-            <div className="py-16 px-6 lg:px-10 xl:px-16 flex flex-col justify-center w-full lg:max-w-[640px]">
+            <div className="py-12 lg:py-16 px-6 lg:px-10 xl:px-16 flex flex-col justify-center w-full lg:max-w-[640px]">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -462,6 +478,17 @@ export default function PartnershipsPage() {
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
           </div>
+        </div>
+
+        {/* Mobile-only waterfront image */}
+        <div className="lg:hidden relative overflow-hidden h-52">
+          <img
+            src="/partnerships-waterfront.jpeg"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-white/50 to-transparent" />
         </div>
       </section>
 
