@@ -137,7 +137,7 @@ export default function PartnershipsPage() {
                     href="/contact"
                     className="inline-flex items-center px-6 py-3 border border-white/30 text-white font-dm text-sm font-medium rounded hover:border-white/60 hover:bg-white/5 transition-colors duration-200"
                   >
-                    Contact Us
+                    Book a Strategy Call
                   </Link>
                 </motion.div>
               </motion.div>
@@ -618,7 +618,7 @@ export default function PartnershipsPage() {
                 href="/contact"
                 className="inline-flex items-center px-7 py-3.5 border-2 border-white/30 text-white font-dm text-sm font-medium rounded hover:border-white hover:bg-white/10 transition-colors duration-200"
               >
-                Contact Us
+                Book a Strategy Call
               </Link>
             </div>
           </motion.div>

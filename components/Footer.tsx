@@ -22,6 +22,7 @@ const company = [
   { href: "/about", label: "About Us" },
   { href: "/about#approach", label: "Our Approach" },
   { href: "/partnerships#partnership-models", label: "Partnership Model" },
+  { href: "/contact", label: "Careers" },
   { href: "/contact", label: "Get in Touch" },
 ];
 
@@ -41,7 +42,7 @@ export default function Footer() {
                   fill
                   sizes="36px"
                   className="object-cover"
-                  style={{ mixBlendMode: 'lighten' }}
+                  style={{ mixBlendMode: "lighten" }}
                 />
               </div>
               <Link href="/">
@@ -53,6 +54,29 @@ export default function Footer() {
             <p className="font-dm text-sm text-white/60 leading-relaxed max-w-[200px]">
               Powering business growth through funding.
             </p>
+            {/* Social icons */}
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.linkedin.com/company/capital-spring"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors duration-200"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </a>
+              <a
+                href="mailto:hello@capitalspring.co.uk"
+                aria-label="Email"
+                className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-white hover:border-white/40 transition-colors duration-200"
+              >
+                <Mail size={14} />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}

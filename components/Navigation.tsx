@@ -84,7 +84,7 @@ export default function Navigation() {
             href="/contact"
             className="hidden md:inline-flex items-center px-5 py-[10px] bg-cs-forest text-white font-dm text-sm font-medium rounded-[4px] hover:bg-cs-forest-light transition-colors duration-200"
           >
-            Contact Us
+            Book a Call
           </Link>
 
           <button
@@ -126,7 +126,7 @@ export default function Navigation() {
               href="/contact"
               className="flex items-center justify-center py-3 bg-cs-forest text-white font-dm text-sm font-semibold rounded"
             >
-              Contact Us
+              Book a Call
             </Link>
             <div className="flex items-center justify-center gap-6">
               <a

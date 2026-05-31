@@ -479,13 +479,13 @@ export default function SolutionsPage() {
                 href="/contact"
                 className="inline-flex items-center px-7 py-3.5 border-2 border-white text-white font-dm text-sm font-medium rounded hover:bg-white hover:text-cs-forest transition-colors duration-200"
               >
-                Contact Us
+                Become a Partner
               </Link>
               <Link
-                href="/partnerships"
+                href="/contact"
                 className="inline-flex items-center px-7 py-3.5 border-2 border-white/30 text-white font-dm text-sm font-medium rounded hover:border-white hover:bg-white/10 transition-colors duration-200"
               >
-                Become a Partner
+                Book a Strategy Call
               </Link>
             </div>
           </motion.div>
